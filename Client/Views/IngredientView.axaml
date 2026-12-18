@@ -2,7 +2,37 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Client.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="Client.Views.IngredientView">
-  Welcome to Avalonia!
+             x:Class="Client.Views.IngredientView"
+             x:DataType="vm:IngredientViewModel">
+  
+
+    <Design.DataContext>
+      <vm:IngredientViewModel/>
+    </Design.DataContext>
+
+    <StackPanel>
+    <TextBlock Classes="pageTitle"
+               Text="{Binding PageTitle}" />
+    <StackPanel Orientation="Horizontal"
+                Spacing="10">
+      <Button Content="Lägg till ny"
+              Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).GoToAddIngredientCommand}" />
+    </StackPanel>
+
+
+    <Border BorderBrush="White" BorderThickness="0 0 0 1" Padding="0 50 0 5">
+      <Grid ColumnDefinitions="100,300,*,100,50,50" ShowGridLines="False">
+        <Label Grid.Column="0" Content="Artikelnr" />
+        <Label Grid.Column="1" Content="Namn" />
+        <Label Grid.Column="2" Content="Leverantör" />
+        <Label Grid.Column="3" Content="Pris" HorizontalAlignment="Right" />
+        <Label Grid.Column="4" Content="" />
+        <Label Grid.Column="5" Content="" />
+      </Grid>
+    </Border>
+
+    
+  </StackPanel>
 </UserControl>
