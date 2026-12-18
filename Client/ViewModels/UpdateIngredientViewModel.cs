@@ -2,6 +2,7 @@ using System;
 using System.Collections.ObjectModel;
 using System.Data.Common;
 using System.Threading.Tasks;
+using Client.DTOs;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Core.Entities;
@@ -18,7 +19,7 @@ public partial class UpdateIngredientViewModel : ViewModelBase
     private int _ingredientId;
 
     [ObservableProperty]
-    public partial Ingredient Ingredient { get; set; } = null!;
+    public partial UpdateIngredientDto Ingredient { get; set; } = new();
     
 
     public UpdateIngredientViewModel()

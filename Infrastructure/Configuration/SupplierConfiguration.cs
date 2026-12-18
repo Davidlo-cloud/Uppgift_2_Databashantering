@@ -22,18 +22,11 @@ public class SupplierConfiguration : IEntityTypeConfiguration<Supplier>
                 builder.HasIndex(n => n.Name).IsUnique();
 
                 builder
-                    .HasMany(c => c.SupplierIngredients)
-                    .WithOne(s => s.Supplier)
-                    .HasForeignKey(f => f.SupplierId)
-                    .IsRequired()
-                    .OnDelete(DeleteBehavior.Restrict);
-
-                builder
                         .HasMany(a => a.Addresses)
                         .WithMany(s => s.Suppliers)
                         .UsingEntity("supplieraddresses",
                         r => r.HasOne(typeof(Address)).WithMany().HasForeignKey("address_id").OnDelete(DeleteBehavior.Restrict),
-                        l => l.HasOne(typeof(Supplier)).WithMany().HasForeignKey("supplier_id").OnDelete(DeleteBehavior.Restrict)
+                        l => l.HasOne(typeof(Supplier)).WithMany().HasForeignKey("supplier_id").OnDelete(DeleteBehavior.Cascade)
                         );
     }
 }
