@@ -3,16 +3,43 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="using:Client.ViewModels"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        mc:Ignorable="d" d:DesignWidth="1920" d:DesignHeight="1080"
+        Height="1080" Width="1920"
         x:Class="Client.Views.MainWindow"
-        x:DataType="vm:MainViewModel"
-        Icon="/Assets/avalonia-logo.ico"
-        Title="Client">
+        x:DataType="vm:MainViewModel">
 
     <Design.DataContext>
-        <vm:MainViewModel />
+        <vm:MainViewModel></vm:MainViewModel>
     </Design.DataContext>
 
-    
-
+    <Panel>
+        <Grid ColumnDefinitions="Auto,*" Background="{DynamicResource BackgroundColor}">
+            <Border Padding="10" Background="{DynamicResource PrimaryBackgroundGradient}">
+                <Grid RowDefinitions="*,Auto">
+                    <StackPanel Grid.Row="0" Spacing="10">
+                        <StackPanel Orientation="Horizontal" Spacing="20">
+                            <TextBlock VerticalAlignment="Center" Text="Mormor Dagny" FontSize="20" Foreground="{DynamicResource ForegroundColor}" />
+                        </StackPanel>
+                        <Button Command="{Binding GoToHomeCommand}" >
+                            <StackPanel Orientation="Horizontal" Spacing="10
+                            ">
+                                <Label Content="Hem" />
+                            </StackPanel>
+                        </Button>
+                        <Button Command="{Binding GoToIngredientCommand}" >
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <Label Content="Ingredienter" />
+                            </StackPanel>
+                        </Button>
+                        <Button Command="{Binding GoToSupplierCommand}" >
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <Label Content="Leverantör" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+            <UserControl Grid.Column="1" Padding="20" Content="{Binding CurrentView}" />
+        </Grid>
+    </Panel>
 </Window>

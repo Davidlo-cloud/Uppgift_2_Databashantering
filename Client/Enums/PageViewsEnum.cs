@@ -8,5 +8,4 @@ public enum PageViewsEnum
     UpdateIngredients,
     Suppliers,
     AddSuppliers,
-    UpdateSuppliers
 }

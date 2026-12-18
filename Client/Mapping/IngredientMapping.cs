@@ -1,4 +1,4 @@
-namespace Client.Extensions;
+namespace Client.Mapping;
 
 public class IngredientMapping
 {

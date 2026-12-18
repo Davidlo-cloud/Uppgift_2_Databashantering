@@ -1,6 +1,6 @@
 namespace Core.Entities;
 
-public class Ingredient
+public class Ingredient : BaseEntity
 {
     
 }

@@ -1,6 +1,6 @@
 namespace Core.Entities;
 
-public class Supplier
+public class Supplier : BaseEntity
 {
     
 }
