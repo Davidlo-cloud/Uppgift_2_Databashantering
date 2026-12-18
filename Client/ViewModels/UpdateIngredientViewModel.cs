@@ -12,8 +12,6 @@ namespace Client.ViewModels;
 
 public partial class UpdateIngredientViewModel : ViewModelBase
 {
-    private readonly IGenericRepository<Ingredient>? _ingredientRepo;
-    private readonly IGenericRepository<Supplier>? _supplierRepo;
     private readonly MainViewModel? _mainViewModel;
 
     private int _ingredientId;
@@ -27,9 +25,9 @@ public partial class UpdateIngredientViewModel : ViewModelBase
         
     }
 
-    public UpdateIngredientViewModel(IGenericRepository<Ingredient> ingredientRepo)
+    public UpdateIngredientViewModel(UpdateIngredientDto ingredientDto)
     {
-        _ingredientRepo = ingredientRepo;
+        
         PageTitle = "Uppdatera ingredient";
     }
 

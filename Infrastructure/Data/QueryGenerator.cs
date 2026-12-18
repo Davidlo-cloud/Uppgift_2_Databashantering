@@ -4,28 +4,28 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Data;
 
-public class QueryGenerator<T> where T : BaseEntity
+public static class QueryGenerator<T> where T : BaseEntity
 {
-    public static IQueryable<T> CreateQuery(IQueryable<T> predicate, ISpecification<T> specification)
+    public static IQueryable<T> CreateQuery(IQueryable<T> query, ISpecification<T> specification)
     {
         if (specification.Predicate is not null)
         {
-            predicate = predicate.Where(specification.Predicate); 
+            query = query.Where(specification.Predicate); 
         }
 
         if (specification.OrderByAscending is not null)
         {
-            predicate = predicate.OrderBy(specification.OrderByAscending); 
+            query = query.OrderBy(specification.OrderByAscending); 
         }
 
         if (specification.OrderByDescending is not null)
         {
-            predicate = predicate.OrderByDescending(specification.OrderByDescending);
+            query = query.OrderByDescending(specification.OrderByDescending);
         }
 
-        predicate = specification.Includes.Aggregate(predicate, (current, include) => current.Include(include));
-        predicate = specification.ThenIncludes.Aggregate(predicate, (current, include) => current.Include(include));
+        query = specification.Includes.Aggregate(query, (current, include) => current.Include(include));
+        query = specification.ThenIncludes.Aggregate(query, (current, include) => current.Include(include));
 
-        return predicate;
+        return query;
     }
 }

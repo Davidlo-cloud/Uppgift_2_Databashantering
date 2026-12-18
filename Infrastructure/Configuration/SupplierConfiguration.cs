@@ -21,6 +21,24 @@ public class SupplierConfiguration : IEntityTypeConfiguration<Supplier>
 
                 builder.HasIndex(n => n.Name).IsUnique();
 
+                builder.Property(s => s.Contact)
+                        .HasColumnName("contact")
+                        .HasMaxLength(100)
+                        .IsRequired();
+
+                builder.Property(s => s.Email)
+                        .HasColumnName("email")
+                        .HasMaxLength(254)
+                        .IsRequired();
+
+                builder.Property(s => s.Phone)
+                        .HasColumnName("phone")
+                        .HasMaxLength(20)
+                        .IsRequired();
+
+                builder.HasIndex(s => s.Email)
+                        .IsUnique();
+
                 builder
                         .HasMany(a => a.Addresses)
                         .WithMany(s => s.Suppliers)
