@@ -39,6 +39,14 @@ public partial class App : Application
 
             _serviceProvider = services.BuildServiceProvider();
 
+            using (var scope = _serviceProvider.CreateScope())
+            {
+                var context = scope.ServiceProvider
+                    .GetRequiredService<DagnyDbContext>();
+
+                SeedData.AddData(context);
+            }
+
             var viewModel = _serviceProvider.GetRequiredService<ViewModels.MainViewModel>();
 
             desktop.MainWindow = new MainWindow

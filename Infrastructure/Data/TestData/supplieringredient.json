@@ -1,0 +1,26 @@
+[
+  {
+    "supplierId": 1,
+    "ingredientId": 1,
+    "articleNumber": "ICA-001",
+    "pricePerKg": 19.90
+  },
+  {
+    "supplierId": 1,
+    "ingredientId": 2,
+    "articleNumber": "ICA-002",
+    "pricePerKg": 24.90
+  },
+  {
+    "supplierId": 2,
+    "ingredientId": 3,
+    "articleNumber": "ARLA-001",
+    "pricePerKg": 89.90
+  },
+  {
+    "supplierId": 2,
+    "ingredientId": 4,
+    "articleNumber": "ARLA-002",
+    "pricePerKg": 14.90
+  }
+]

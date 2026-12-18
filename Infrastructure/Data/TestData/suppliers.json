@@ -1,0 +1,42 @@
+[
+  {
+    "name": "ICA",
+    "contact": "Anders Andersson",
+    "email": "anders@ica.se",
+    "phone": "0701111111",
+    "addresses": [
+      {
+        "addressLine": "Storgatan 15",
+        "addressType": {
+          "addressTypeName": "Leveransadress"
+        },
+        "postalCode": {
+          "code": "12345",
+          "city": {
+            "name": "Stockholm"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "Arla",
+    "contact": "Anna Svensson",
+    "email": "anna@arla.se",
+    "phone": "0702222222",
+    "addresses": [
+      {
+        "addressLine": "Mejerivägen 10",
+        "addressType": {
+          "addressTypeName": "Fakturaadress"
+        },
+        "postalCode": {
+          "code": "55320",
+          "city": {
+            "name": "Jönköping"
+          }
+        }
+      }
+    ]
+  }
+]
