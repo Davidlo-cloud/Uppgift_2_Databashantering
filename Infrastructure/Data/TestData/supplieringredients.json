@@ -22,5 +22,17 @@
     "ingredientId": 4,
     "articleNumber": "ARLA-002",
     "pricePerKg": 14.90
+  },
+  {
+    "supplierId": 3,
+    "ingredientId": 5,
+    "articleNumber": "COOP-001",
+    "pricePerKg": 18.90
+  },
+  {
+    "supplierId": 3,
+    "ingredientId": 6,
+    "articleNumber": "COOP-002",
+    "pricePerKg": 20.90
   }
 ]

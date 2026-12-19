@@ -38,5 +38,25 @@
         }
       }
     ]
+  },
+  {
+    "name": "Coop",
+    "contact": "Karl Håkansson",
+    "email": "karl@coop.se",
+    "phone": "0703333333",
+    "addresses": [
+      {
+        "addressLine": "Gatan 15",
+        "addressType": {
+          "addressTypeName": "Fakturaadress"
+        },
+        "postalCode": {
+          "code": "12344",
+          "city": {
+            "name": "Malmö"
+          }
+        }
+      }
+    ]
   }
 ]
