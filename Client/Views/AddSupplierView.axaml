@@ -2,7 +2,44 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Client.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:DataType="vm:AddSupplierViewModel"
              x:Class="Client.Views.AddSupplierView">
-  Welcome to Avalonia!
+
+    <Design.DataContext>
+      <vm:AddSupplierViewModel/>
+    </Design.DataContext>
+
+    <StackPanel Spacing="15" Width="450">
+
+    <TextBlock Classes="pageTitle"
+               Text="{Binding PageTitle}" />
+
+    <Label Content="Leverantörsnamn"/>
+    <TextBox Text="{Binding Name}"/>
+
+    <Label Content="Kontaktperson"/>
+    <TextBox Text="{Binding Contact}"/>
+
+    <Label Content="E-post"/>
+    <TextBox Text="{Binding Email}"/>
+
+    <Label Content="Telefonnummer"/>
+    <TextBox Text="{Binding Phone}"/>
+
+    <StackPanel Orientation="Horizontal" Spacing="10">
+
+        <Button Classes="form"
+                Content="Spara"
+                Command="{Binding SaveCommand}"/>
+
+        <Button Classes="warning"
+                Content="Avbryt"
+                Command="{Binding CancelCommand}"/>
+
+    </StackPanel>
+
+</StackPanel>
+
 </UserControl>

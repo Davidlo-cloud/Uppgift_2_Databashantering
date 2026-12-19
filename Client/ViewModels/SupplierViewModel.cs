@@ -57,27 +57,27 @@ public partial class SupplierViewModel : ViewModelBase
         }
     }
 
-    // [RelayCommand]
-    // private async Task DeleteSupplier(int id)
-    // {
-    //     try
-    //     {
-    //         if (_repo is null) return;
+    [RelayCommand]
+    private async Task DeleteSupplier(int id)
+    {
+        try
+        {
+            if (_repo is null) return;
 
-    //         var supplier = await _repo.FindByIdAsync(id);
+            var supplier = await _repo.FindByIdAsync(id);
 
-    //         if (supplier is null) return;
+            if (supplier is null) return;
 
-    //         _repo.Delete(supplier);
+            _repo.Delete(supplier);
 
-    //         if (await _repo.SaveAllAsync())
-    //         {
-    //             await LoadSuppliers();
-    //         }
-    //     }
-    //     catch (Exception ex)
-    //     {
-    //         Console.WriteLine(ex.Message);
-    //     }
-    // }
+            if (await _repo.SaveAllAsync())
+            {
+                await LoadSuppliers();
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+    }
 }

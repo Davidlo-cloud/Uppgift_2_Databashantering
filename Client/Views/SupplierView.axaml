@@ -12,7 +12,13 @@
   </Design.DataContext>
     
     <StackPanel>
-    <TextBlock Classes="pageTitle" Text="{Binding PageTitle}"/>
+    <TextBlock Classes="pageTitle"
+               Text="{Binding PageTitle}" />
+    <StackPanel Orientation="Horizontal"
+                Spacing="10">
+      <Button Content="Lägg till ny"
+              Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).GoToAddSupplierCommand}" />
+    </StackPanel>
 
     <Border BorderBrush="White" BorderThickness="0 0 0 1" Padding="0 50 0 5">
       <Grid ColumnDefinitions="100,150,150,300,150,300,200,*">
@@ -23,7 +29,7 @@
         <Label Grid.Column="4" Content="Adress" />
         <Label Grid.Column="5" Content="Postnr" />
         <Label Grid.Column="6" Content="Stad" />
-        <Label Grid.Column="7" Content="Stad" />
+        <Label Grid.Column="7" Content="" />
       </Grid>
     </Border>
     <ItemsControl ItemsSource="{Binding Suppliers}" Margin="0 10 0 0">
@@ -37,7 +43,9 @@
             <Label Grid.Column="4" Content="{Binding Address}" />
             <Label Grid.Column="5" Content="{Binding PostalCode}" />
             <Label Grid.Column="6" Content="{Binding City}" />
-            <!-- <Button Grid.Column="4" Classes="icon-delete" Command="{Binding $parent[UserControl].((vm:SupplierViewModel)DataContext).DeleteSupplierCommand}" CommandParameter="{Binding Id}" /> -->
+            <Button Grid.Column="7" Classes="icon-delete" 
+              Command="{Binding $parent[ItemsControl].((vm:SupplierViewModel)DataContext).DeleteSupplierCommand}"
+              CommandParameter="{Binding Id}"  />
           </Grid>
         </DataTemplate>
       </ItemsControl.ItemTemplate>

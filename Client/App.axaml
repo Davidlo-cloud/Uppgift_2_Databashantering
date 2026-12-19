@@ -21,8 +21,6 @@
 
     <Application.Resources>
         <ResourceDictionary>
-            <FontFamily x:Key="MontserratFont">avares://Client/Assets/Fonts#Montserrat</FontFamily>
-            <FontFamily x:Key="IconFont">avares://Client/Assets/Fonts/Phosphor.ttf#Phosphor</FontFamily>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceInclude Source="/Assets/Resources/ColorResources.axaml"/>
                 <ResourceInclude Source="/Assets/Resources/AppResources.axaml"/>

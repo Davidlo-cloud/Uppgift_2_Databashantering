@@ -21,4 +21,15 @@ public static class SupplierMapping
             City = address?.PostalCode.City.Name ?? "Saknas"
         };
     }
+
+    public static Supplier MapTo(this CreateSupplierDto dto)
+    {
+        return new Supplier
+        {
+            Name = dto.Name,
+            Contact = dto.Contact,
+            Email = dto.Email,
+            Phone = dto.Phone
+        };
+    }
 }
