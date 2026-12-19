@@ -44,7 +44,15 @@ public partial class App : Application
                 var context = scope.ServiceProvider
                     .GetRequiredService<DagnyDbContext>();
 
-                SeedData.AddData(context);
+                try
+                {
+                    SeedData.AddData(context);
+                }
+                catch (Exception ex)
+                {
+                    System.Console.WriteLine(ex.Message);
+                    throw;
+                }
             }
 
             var viewModel = _serviceProvider.GetRequiredService<ViewModels.MainViewModel>();
