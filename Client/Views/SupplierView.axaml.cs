@@ -4,9 +4,9 @@ using Avalonia.Markup.Xaml;
 
 namespace Client.Views;
 
-public partial class SuppliersView : UserControl
+public partial class SupplierView : UserControl
 {
-    public SuppliersView()
+    public SupplierView()
     {
         InitializeComponent();
     }
