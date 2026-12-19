@@ -9,6 +9,6 @@ public class SupplierSpecification : BaseSpecification<Supplier>
         AddInclude("Addresses.PostalCode.City");
         AddInclude("Addresses.AddressType");
 
-        AddOrderByAscending(s => s.Name);
+        AddOrderByAscending(s => s.Id);
     }
 }
