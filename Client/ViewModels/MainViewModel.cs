@@ -37,9 +37,10 @@ public partial class MainViewModel : ViewModelBase
     [RelayCommand]
     private void GoToAddSupplier() => CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewsEnum.AddSuppliers);
     [RelayCommand]
-    private async Task GoToUpdateIngredient(int ingredientId)
+    private async Task GoToUpdateIngredient(int supplierIngredientId)
     {
         CurrentView = _pageViewFactory!.LoadPageViewModel(Enums.PageViewsEnum.UpdateIngredients);
-        await ((UpdateIngredientViewModel)CurrentView).Init(ingredientId);
+
+        await ((UpdateIngredientViewModel)CurrentView).Init(supplierIngredientId);
     }
 }

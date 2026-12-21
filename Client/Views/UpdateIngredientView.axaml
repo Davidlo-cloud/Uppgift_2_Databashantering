@@ -2,7 +2,49 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:Client.ViewModels"
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-             x:Class="Client.Views.UpdateIngredientView">
-  Welcome to Avalonia!
+             x:Class="Client.Views.UpdateIngredientView"
+             x:DataType="vm:UpdateIngredientViewModel">
+
+    <Design.DataContext>
+        <vm:UpdateIngredientViewModel/>
+    </Design.DataContext>
+
+    <ScrollViewer>
+        <StackPanel Spacing="15" Width="450">
+
+            <TextBlock Classes="pageTitle"
+                       Text="{Binding PageTitle}"/>
+
+            <Label Content="Artikelnummer"/>
+
+            <TextBox Text="{Binding ArticleNumber, Mode=OneWay}"
+                     IsReadOnly="True"/>
+
+            <Label Content="Pris per kg"/>
+            <TextBox Text="{Binding PricePerKg}"/>
+
+            <Label Content="Leverantör"/>
+            <ComboBox ItemsSource="{Binding Suppliers}"
+                      SelectedItem="{Binding SelectedSupplier, Mode=TwoWay}"
+                      DisplayMemberBinding="{ReflectionBinding Name}"
+                      HorizontalAlignment="Stretch"
+                      PlaceholderText="Välj leverantör"/>
+
+            <StackPanel Orientation="Horizontal" Spacing="10">
+
+                <Button Classes="form"
+                        Content="Spara"
+                        Command="{Binding SaveCommand}"/>
+
+                <Button Classes="warning"
+                        Content="Avbryt"
+                        Command="{Binding CancelCommand}"/>
+
+            </StackPanel>
+
+        </StackPanel>
+    </ScrollViewer>
+
 </UserControl>
