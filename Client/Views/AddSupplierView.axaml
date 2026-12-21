@@ -28,6 +28,22 @@
     <Label Content="Telefonnummer"/>
     <TextBox Text="{Binding Phone}"/>
 
+    <Label Content="Gatuadress"/>
+        <TextBox Text="{Binding AddressLine}"
+                MaxLength="80"/>
+
+        <Label Content="Postnummer"/>
+        <TextBox Text="{Binding PostalCode}"
+                MaxLength="5"/>
+
+        <Label Content="Stad"/>
+        <TextBox Text="{Binding City}"
+                MaxLength="60"/>
+
+        <Label Content="Adresstyp"/>
+        <TextBox Text="{Binding AddressType}"
+                MaxLength="40"/>
+
     <StackPanel Orientation="Horizontal" Spacing="10">
 
         <Button Classes="form"
