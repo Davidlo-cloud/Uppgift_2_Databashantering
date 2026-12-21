@@ -11,51 +11,58 @@
       <vm:AddSupplierViewModel/>
     </Design.DataContext>
 
+    <ScrollViewer>
     <StackPanel Spacing="15" Width="450">
+        <StackPanel Spacing="15" Width="450">
 
-    <TextBlock Classes="pageTitle"
-               Text="{Binding PageTitle}" />
+        <TextBlock Classes="pageTitle"
+                Text="{Binding PageTitle}" />
 
-    <Label Content="Leverantörsnamn"/>
-    <TextBox Text="{Binding Name}"/>
+        <Label Content="Leverantörsnamn"/>
+        <TextBox Text="{Binding Name}"/>
 
-    <Label Content="Kontaktperson"/>
-    <TextBox Text="{Binding Contact}"/>
+        <Label Content="Kontaktperson"/>
+        <TextBox Text="{Binding Contact}"/>
 
-    <Label Content="E-post"/>
-    <TextBox Text="{Binding Email}"/>
+        <Label Content="E-post"/>
+        <TextBox Text="{Binding Email}"/>
 
-    <Label Content="Telefonnummer"/>
-    <TextBox Text="{Binding Phone}"/>
+        <Label Content="Telefonnummer"/>
+        <TextBox Text="{Binding Phone}"/>
 
-    <Label Content="Gatuadress"/>
-        <TextBox Text="{Binding AddressLine}"
-                MaxLength="80"/>
+        <Label Content="Gatuadress"/>
+                <TextBox Text="{Binding AddressLine}"
+                        MaxLength="80"/>
 
-        <Label Content="Postnummer"/>
-        <TextBox Text="{Binding PostalCode}"
-                MaxLength="5"/>
+                <Label Content="Postnummer"/>
+                <TextBox Text="{Binding PostalCode}"
+                        MaxLength="5"/>
 
-        <Label Content="Stad"/>
-        <TextBox Text="{Binding City}"
-                MaxLength="60"/>
+                <Label Content="Stad"/>
+                <TextBox Text="{Binding City}"
+                        MaxLength="60"/>
 
-        <Label Content="Adresstyp"/>
-        <TextBox Text="{Binding AddressType}"
-                MaxLength="40"/>
+                <Label Content="Adresstyp (Leverans/Faktura)"/>
+                <TextBox Text="{Binding AddressType}"
+                        MaxLength="40"/>
 
-    <StackPanel Orientation="Horizontal" Spacing="10">
+        <StackPanel Orientation="Horizontal" Spacing="10">
 
-        <Button Classes="form"
-                Content="Spara"
-                Command="{Binding SaveCommand}"/>
+                <Button Classes="form"
+                        Content="Spara"
+                        Command="{Binding SaveCommand}"/>
 
-        <Button Classes="warning"
-                Content="Avbryt"
-                Command="{Binding CancelCommand}"/>
+                <Button Classes="warning"
+                        Content="Avbryt"
+                        Command="{Binding CancelCommand}"/>
 
-    </StackPanel>
+        </StackPanel>
+
+        
+
+        </StackPanel>
 
 </StackPanel>
+</ScrollViewer>
 
 </UserControl>

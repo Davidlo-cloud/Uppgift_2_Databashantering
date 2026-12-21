@@ -6,33 +6,81 @@
              mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
              x:Class="Client.Views.IngredientView"
              x:DataType="vm:IngredientViewModel">
-  
 
     <Design.DataContext>
-      <vm:IngredientViewModel/>
+        <vm:IngredientViewModel/>
     </Design.DataContext>
 
-    <StackPanel>
-    <TextBlock Classes="pageTitle"
-               Text="{Binding PageTitle}" />
-    <StackPanel Orientation="Horizontal"
-                Spacing="10">
-      <Button Content="Lägg till ny"
-              Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).GoToAddIngredientCommand}" />
-    </StackPanel>
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,*"
+          RowSpacing="15">
 
+        <TextBlock Grid.Row="0"
+                   Classes="pageTitle"
+                   Text="{Binding PageTitle}"/>
 
-    <Border BorderBrush="White" BorderThickness="0 0 0 1" Padding="0 50 0 5">
-      <Grid ColumnDefinitions="100,300,*,100,50,50" ShowGridLines="False">
-        <Label Grid.Column="0" Content="Artikelnr" />
-        <Label Grid.Column="1" Content="Namn" />
-        <Label Grid.Column="2" Content="Leverantör" />
-        <Label Grid.Column="3" Content="Pris" HorizontalAlignment="Right" />
-        <Label Grid.Column="4" Content="" />
-        <Label Grid.Column="5" Content="" />
-      </Grid>
-    </Border>
+        <Button Grid.Row="1"
+                Content="Lägg till ny"
+                HorizontalAlignment="Left"
+                Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).GoToAddIngredientCommand}"/>
 
-    
-  </StackPanel>
+        <Border Grid.Row="3"
+                BorderBrush="White"
+                BorderThickness="0 0 0 1"
+                Padding="0 20 0 5">
+
+            <Grid ColumnDefinitions="80,180,*,250,150,220">
+
+                <Label Grid.Column="0" Content="Id"/>
+                <Label Grid.Column="1" Content="Artikelnr"/>
+                <Label Grid.Column="2" Content="Namn"/>
+                <Label Grid.Column="3" Content="Leverantör"/>
+                <Label Grid.Column="4" Content="Pris/kg"/>
+                <Label Grid.Column="5" Content=""/>
+
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Row="4">
+
+            <ItemsControl ItemsSource="{Binding Ingredients}">
+
+                <ItemsControl.ItemTemplate>
+
+                    <DataTemplate>
+
+                        <Grid ColumnDefinitions="80,180,*,250,150,220"
+                              Margin="0 5">
+
+                            <Label Grid.Column="0"
+                                   Content="{Binding Id}"/>
+
+                            <Label Grid.Column="1"
+                                   Content="{Binding ItemNumber}"/>
+
+                            <Label Grid.Column="2"
+                                   Content="{Binding Name}"/>
+
+                            <Label Grid.Column="3"
+                                   Content="{Binding Supplier}"/>
+
+                            <TextBlock Grid.Column="4"
+                                       VerticalAlignment="Center"
+                                       Text="{Binding Price}"/>
+
+                            <Button Grid.Column="5"
+                                    Content="Uppdatera"
+                                    Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).GoToUpdateIngredientCommand}"
+                                    CommandParameter="{Binding SupplierIngredientId}"/>
+
+                        </Grid>
+
+                    </DataTemplate>
+
+                </ItemsControl.ItemTemplate>
+
+            </ItemsControl>
+
+        </ScrollViewer>
+
+    </Grid>
 </UserControl>

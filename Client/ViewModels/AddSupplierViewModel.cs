@@ -69,10 +69,10 @@ public partial class AddSupplierViewModel : ViewModelBase
 
             Supplier supplier = new()
             {
-                Name = Name.Trim(),
-                Contact = Contact.Trim(),
-                Email = Email.Trim(),
-                Phone = Phone.Trim()
+                Name = Name,
+                Contact = Contact,
+                Email = Email,
+                Phone = Phone
             };
 
             var address = await CreateAddress();
@@ -87,6 +87,10 @@ public partial class AddSupplierViewModel : ViewModelBase
                 _mainViewModel?.GoToSupplierCommand.Execute(null);
             }
 
+        }
+        catch (InvalidOperationException ex)
+        {
+            Console.WriteLine(ex.Message);
         }
         catch (Exception ex)
         {
