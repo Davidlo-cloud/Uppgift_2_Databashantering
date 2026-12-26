@@ -27,8 +27,7 @@ public partial class UpdateIngredientViewModel : ViewModelBase
     public partial decimal PricePerKg { get; set; }
 
     [ObservableProperty]
-    public partial ObservableCollection<SupplierListDto> Suppliers
-        { get; set; } = [];
+    public partial ObservableCollection<SupplierListDto> Suppliers { get; set; } = [];
 
     [ObservableProperty]
     public partial SupplierListDto? SelectedSupplier { get; set; }
@@ -109,12 +108,6 @@ public partial class UpdateIngredientViewModel : ViewModelBase
                 return;
             }
 
-            if (SelectedSupplier is null)
-            {
-                System.Console.WriteLine("Du måste välja en leverantör");
-                return;
-            }
-
             var ingredient = await _supplierIngredientRepo.FindByIdAsync(_supplierIngredientId);
 
             if (ingredient is null)
@@ -124,7 +117,10 @@ public partial class UpdateIngredientViewModel : ViewModelBase
             }
 
             ingredient.PricePerKg = PricePerKg;
-            ingredient.SupplierId = SelectedSupplier.Id;
+            if (SelectedSupplier is not null)
+            {
+                ingredient.SupplierId = SelectedSupplier.Id;
+            }
 
             _supplierIngredientRepo.Update(ingredient);
 
