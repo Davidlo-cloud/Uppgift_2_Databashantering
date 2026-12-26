@@ -9,7 +9,6 @@ namespace Client.ViewModels;
 public partial class MainViewModel : ViewModelBase
 {
     private readonly PageViewFactory? _pageViewFactory;
-    private readonly  DagnyDbContext _context;
 
     [ObservableProperty]
     public partial ViewModelBase CurrentView { get; set; } = new();
@@ -19,9 +18,8 @@ public partial class MainViewModel : ViewModelBase
         
     }
 
-    public MainViewModel(DagnyDbContext context, PageViewFactory pageViewFactory)
+    public MainViewModel(PageViewFactory pageViewFactory)
     {
-        _context = context;
         _pageViewFactory = pageViewFactory;
         GoToHome();
     }

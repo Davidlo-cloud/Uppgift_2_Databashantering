@@ -1,6 +1,5 @@
 using System;
 using System.Collections.ObjectModel;
-using System.Data.Common;
 using System.Linq;
 using System.Threading.Tasks;
 using Client.DTOs;
@@ -15,7 +14,7 @@ namespace Client.ViewModels;
 
 public partial class UpdateIngredientViewModel : ViewModelBase
 {
-    private readonly IGenericRepository<SupplierIngredient>? _repo;
+    private readonly IGenericRepository<SupplierIngredient>? _supplierIngredientRepo;
     private readonly IGenericRepository<Supplier>? _supplierRepo;
     private readonly MainViewModel? _mainViewModel;
 
@@ -44,7 +43,7 @@ public partial class UpdateIngredientViewModel : ViewModelBase
         IGenericRepository<Supplier> supplierRepo,
         MainViewModel mainViewModel)
     {
-        _repo = repo;
+        _supplierIngredientRepo = repo;
         _supplierRepo = supplierRepo;
         _mainViewModel = mainViewModel;
 
@@ -80,9 +79,9 @@ public partial class UpdateIngredientViewModel : ViewModelBase
 
     private async Task LoadIngredient()
     {
-        if (_repo is null) return;
+        if (_supplierIngredientRepo is null) return;
 
-        var ingredient = await _repo.FindByIdAsync(_supplierIngredientId);
+        var ingredient = await _supplierIngredientRepo.FindByIdAsync(_supplierIngredientId);
 
         if (ingredient is null)
         {
@@ -102,7 +101,7 @@ public partial class UpdateIngredientViewModel : ViewModelBase
     {
         try
         {
-            if (_repo is null) return;
+            if (_supplierIngredientRepo is null) return;
 
             if (PricePerKg <= 0)
             {
@@ -116,7 +115,7 @@ public partial class UpdateIngredientViewModel : ViewModelBase
                 return;
             }
 
-            var ingredient = await _repo.FindByIdAsync(_supplierIngredientId);
+            var ingredient = await _supplierIngredientRepo.FindByIdAsync(_supplierIngredientId);
 
             if (ingredient is null)
             {
@@ -127,9 +126,9 @@ public partial class UpdateIngredientViewModel : ViewModelBase
             ingredient.PricePerKg = PricePerKg;
             ingredient.SupplierId = SelectedSupplier.Id;
 
-            _repo.Update(ingredient);
+            _supplierIngredientRepo.Update(ingredient);
 
-            if (await _repo.SaveAllAsync())
+            if (await _supplierIngredientRepo.SaveAllAsync())
             {
                 _mainViewModel?.GoToIngredientCommand.Execute(null);
             }

@@ -8,4 +8,5 @@ public class SupplierIngredient : BaseEntity
     public int IngredientId { get; set; }
     public Supplier? Supplier { get; set; }
     public Ingredient Ingredient { get; set; } = null!;
+    public List<PurchaseLine> PurchaseLines { get; set; } = [];
 }

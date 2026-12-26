@@ -8,4 +8,5 @@ public class Supplier : BaseEntity
     public required string Phone { get; set; }
     public List<Address> Addresses { get; set; } = [];
     public List<SupplierIngredient> SupplierIngredients { get; set; } = [];
+    public List<Purchase> Purchases { get; set; } = [];
 }

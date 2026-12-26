@@ -13,6 +13,9 @@ public class DagnyDbContext(DbContextOptions options) : DbContext(options)
     public DbSet<AddressType> AddressTypes { get; set; }
     public DbSet<City> Cities { get; set; }
     public DbSet<PostalCode> PostalCodes { get; set; }
+    public DbSet<Purchase> Purchases { get; set; }
+    public DbSet<PurchaseLine> PurchaseLines { get; set; }
+    public DbSet<StockWithdrawal> StockWithdrawals { get; set; }
 
      protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
