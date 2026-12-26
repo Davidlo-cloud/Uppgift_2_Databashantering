@@ -92,10 +92,6 @@ public partial class AddSupplierViewModel : ViewModelBase
         {
             Console.WriteLine(ex.Message);
         }
-        catch (Exception ex)
-        {
-            Console.WriteLine(ex.Message);
-        }
     }
 
     private async Task<PostalCode> GetPostalCode()
@@ -111,8 +107,7 @@ public partial class AddSupplierViewModel : ViewModelBase
 
             if (city is null || !city.Name.Equals(City, StringComparison.OrdinalIgnoreCase))
             {
-                throw new InvalidOperationException(
-                    "Postnumret tillhör en annan stad.");
+                throw new InvalidOperationException("Postnumret tillhör en annan stad.");
             }
 
             return postalCode;
@@ -128,8 +123,7 @@ public partial class AddSupplierViewModel : ViewModelBase
     {
         var cities = await _cityRepo!.ListAllAsync();
 
-        var city = cities.FirstOrDefault(c =>
-            c.Name.Equals(City, StringComparison.OrdinalIgnoreCase));
+        var city = cities.FirstOrDefault(c => c.Name.Equals(City, StringComparison.OrdinalIgnoreCase));
 
         if (city is not null)
             return city;
@@ -145,8 +139,7 @@ public partial class AddSupplierViewModel : ViewModelBase
     {
         var addressTypes = await _addressTypeRepo!.ListAllAsync();
 
-        var addressType = addressTypes.FirstOrDefault(a =>
-            a.AddressTypeName.Equals(AddressType, StringComparison.OrdinalIgnoreCase));
+        var addressType = addressTypes.FirstOrDefault(a => a.AddressTypeName.Equals(AddressType, StringComparison.OrdinalIgnoreCase));
 
         if (addressType is not null)
             return addressType;

@@ -26,5 +26,8 @@ public class DagnyDbContext(DbContextOptions options) : DbContext(options)
         modelBuilder.ApplyConfiguration(new PostalCodeConfiguration());
         modelBuilder.ApplyConfiguration(new IngredientConfiguration());
         modelBuilder.ApplyConfiguration(new SupplierIngredientConfiguration());
+        modelBuilder.ApplyConfiguration(new PurchaseConfiguration());
+        modelBuilder.ApplyConfiguration(new PurchaseLineConfiguration());
+        modelBuilder.ApplyConfiguration(new StockWithdrawalConfiguration());
     }
 }

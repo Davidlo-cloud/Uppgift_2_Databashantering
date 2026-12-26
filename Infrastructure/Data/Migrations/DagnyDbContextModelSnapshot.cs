@@ -154,42 +154,52 @@ namespace Infrastructure.Data.Migrations
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<DateOnly>("PurchaseDate")
-                        .HasColumnType("date");
+                        .HasColumnType("date")
+                        .HasColumnName("purchasedate");
 
                     b.Property<int?>("SupplierId")
-                        .HasColumnType("integer");
+                        .HasColumnType("integer")
+                        .HasColumnName("supplier_id");
 
                     b.HasKey("Id");
 
                     b.HasIndex("SupplierId");
 
-                    b.ToTable("Purchases");
+                    b.ToTable("purchases", (string)null);
                 });
 
             modelBuilder.Entity("Core.Entities.PurchaseLine", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<int>("PurchaseId")
-                        .HasColumnType("integer");
+                        .HasColumnType("integer")
+                        .HasColumnName("purchase_id");
 
                     b.Property<decimal>("QuantityKg")
-                        .HasColumnType("numeric");
+                        .HasPrecision(10, 3)
+                        .HasColumnType("numeric(10,3)")
+                        .HasColumnName("quantitykg");
 
                     b.Property<int>("SupplierIngredientId")
-                        .HasColumnType("integer");
+                        .HasColumnType("integer")
+                        .HasColumnName("supplieringredient_id");
 
                     b.Property<decimal>("UnitPricePerKg")
-                        .HasColumnType("numeric");
+                        .HasPrecision(10, 2)
+                        .HasColumnType("numeric(10,2)")
+                        .HasColumnName("unitpriceperkg");
 
                     b.HasKey("Id");
 
@@ -197,31 +207,36 @@ namespace Infrastructure.Data.Migrations
 
                     b.HasIndex("SupplierIngredientId");
 
-                    b.ToTable("PurchaseLines");
+                    b.ToTable("purchaselines", (string)null);
                 });
 
             modelBuilder.Entity("Core.Entities.StockWithdrawal", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("integer");
+                        .HasColumnType("integer")
+                        .HasColumnName("id");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
                     b.Property<int>("IngredientId")
-                        .HasColumnType("integer");
+                        .HasColumnType("integer")
+                        .HasColumnName("ingredient_id");
 
                     b.Property<decimal>("QuantityKg")
-                        .HasColumnType("numeric");
+                        .HasPrecision(10, 3)
+                        .HasColumnType("numeric(10,3)")
+                        .HasColumnName("quantitykg");
 
                     b.Property<DateOnly>("WithdrawalDate")
-                        .HasColumnType("date");
+                        .HasColumnType("date")
+                        .HasColumnName("withdrawaldate");
 
                     b.HasKey("Id");
 
                     b.HasIndex("IngredientId");
 
-                    b.ToTable("StockWithdrawals");
+                    b.ToTable("stockwithdrawals", (string)null);
                 });
 
             modelBuilder.Entity("Core.Entities.Supplier", b =>
@@ -355,7 +370,8 @@ namespace Infrastructure.Data.Migrations
                 {
                     b.HasOne("Core.Entities.Supplier", "Supplier")
                         .WithMany("Purchases")
-                        .HasForeignKey("SupplierId");
+                        .HasForeignKey("SupplierId")
+                        .OnDelete(DeleteBehavior.SetNull);
 
                     b.Navigation("Supplier");
                 });
@@ -371,7 +387,7 @@ namespace Infrastructure.Data.Migrations
                     b.HasOne("Core.Entities.SupplierIngredient", "SupplierIngredient")
                         .WithMany("PurchaseLines")
                         .HasForeignKey("SupplierIngredientId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Purchase");
@@ -384,7 +400,7 @@ namespace Infrastructure.Data.Migrations
                     b.HasOne("Core.Entities.Ingredient", "Ingredient")
                         .WithMany("StockWithdrawals")
                         .HasForeignKey("IngredientId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Ingredient");
